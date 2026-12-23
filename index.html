@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание сайтов под ключ — оставьте заявку</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #0b1020;
+      color: #e6ecff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      background:
+        radial-gradient(600px 400px at 20% 10%, rgba(37, 99, 235, 0.35), transparent 60%),
+        radial-gradient(600px 400px at 80% 30%, rgba(168, 85, 247, 0.30), transparent 60%),
+        radial-gradient(700px 500px at 50% 90%, rgba(6, 182, 212, 0.25), transparent 60%);
+      filter: blur(40px);
+      z-index: -1;
+      animation: floatBg 18s ease-in-out infinite alternate;
+    }
+    @keyframes floatBg {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(0, -40px, 0) scale(1.08); }
+    }
+
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 18px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 32, 0.75);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(124, 58, 237, 0.45); filter: brightness(1.08); }
+    .btn:active { transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(124, 58, 237, 0.22);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+    }
+
+    .hero { padding: 60px 0 24px; text-align: center; }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #e6ecff, #93c5fd, #c4b5fd, #67e8f9, #e6ecff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: shine 6s linear infinite, fadeUp 0.8s ease forwards;
+    }
+    @keyframes shine {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+    .hero p {
+      font-size: 18px;
+      color: #a9b4d0;
+      margin: 0 auto 22px;
+      max-width: 700px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.15s forwards;
+    }
+    .hero .btn {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    section { padding: 22px 0; }
+    h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(90deg, #e6ecff, #93c5fd, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(300px 120px at 50% 0%, rgba(124, 58, 237, 0.25), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(147, 197, 253, 0.5);
+      box-shadow: 0 14px 34px rgba(37, 99, 235, 0.25);
+    }
+    .card:hover::after { opacity: 1; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; color: #e6ecff; }
+    .card p { margin: 0 0 10px; color: #a9b4d0; }
+    .card p:last-child { margin-bottom: 0; }
+    .price {
+      font-weight: 900;
+      font-size: 20px;
+      background: linear-gradient(90deg, #22d3ee, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .why-card { text-align: left; }
+    .why-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(168, 85, 247, 0.35));
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      margin-bottom: 12px;
+      font-size: 22px;
+      transition: transform 0.3s ease;
+    }
+    .why-card:hover .why-icon { transform: rotate(-8deg) scale(1.08); }
+
+    .review-cta {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .review-cta::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(320px 160px at 50% 0%, rgba(124, 58, 237, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .review-cta p {
+      color: #a9b4d0;
+      max-width: 560px;
+      margin: 0 auto 18px;
+      position: relative;
+    }
+    .review-cta .btn { position: relative; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(17, 24, 46, 0.96);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(124, 58, 237, 0.22);
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-head h3 {
+      margin: 0;
+      font-size: 22px;
+      background: linear-gradient(90deg, #e6ecff, #93c5fd, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cdd7ee;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fff;
+      transform: rotate(90deg);
+    }
+
+    .stars-picker {
+      display: flex;
+      gap: 8px;
+      font-size: 28px;
+      margin: 4px 0 6px;
+      user-select: none;
+    }
+    .star {
+      cursor: pointer;
+      color: #4b5777;
+      transition: transform 0.2s ease, color 0.2s ease, text-shadow 0.2s ease;
+    }
+    .star:hover { transform: scale(1.2); }
+    .star.active {
+      color: #fbbf24;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .modal form {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      backdrop-filter: none;
+    }
+
+    label { display: block; font-weight: 600; margin: 14px 0 6px; color: #cdd7ee; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      font: inherit;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6ecff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input::placeholder, textarea::placeholder { color: #7f8bab; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25);
+    }
+    textarea { min-height: 96px; resize: vertical; }
+
+    .custom-select { position: relative; user-select: none; margin-top: 6px; }
+    .custom-select-trigger {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e6ecff;
+      font: inherit;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .custom-select-trigger:hover { background: rgba(255, 255, 255, 0.09); }
+    .custom-select.open .custom-select-trigger {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25);
+    }
+    .arrow {
+      width: 10px; height: 10px;
+      border-right: 2px solid #a9b4d0;
+      border-bottom: 2px solid #a9b4d0;
+      transform: rotate(45deg);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+      margin-left: 10px;
+      margin-top: -4px;
+      flex-shrink: 0;
+    }
+    .custom-select.open .arrow {
+      transform: rotate(-135deg);
+      margin-top: 4px;
+      border-color: #a78bfa;
+    }
+    .custom-options {
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(100% + 8px);
+      background: rgba(17, 24, 46, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(124, 58, 237, 0.25);
+      overflow: hidden;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-select.open .custom-options {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .custom-option {
+      padding: 13px 14px;
+      color: #cdd7ee;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .custom-option:last-child { border-bottom: none; }
+    .custom-option:hover {
+      background: rgba(124, 58, 237, 0.25);
+      color: #fff;
+      padding-left: 18px;
+    }
+    .custom-option.selected {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.35));
+      color: #fff;
+      font-weight: 600;
+    }
+    .custom-option.selected::after {
+      content: "✓";
+      color: #67e8f9;
+      font-weight: 900;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 14px 0;
+      font-weight: 400;
+      color: #a9b4d0;
+    }
+    .check input { width: auto; margin-top: 4px; }
+
+    .note { font-size: 14px; color: #8b96b5; }
+    .note a { color: #93c5fd; text-decoration: underline; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .modal-actions .btn { flex: 1 1 160px; text-align: center; }
+
+    .form-status {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 20px;
+    }
+    .form-status.ok { color: #4ade80; }
+    .form-status.err { color: #f87171; }
+
+    footer {
+      padding: 26px 0 90px;
+      color: #8b96b5;
+      font-size: 14px;
+      text-align: center;
+    }
+    .contacts a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .contacts a:hover { color: #22d3ee; }
+
+    .tg-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #29a9eb, #1e88c7);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(41, 169, 235, 0.55);
+      animation: tgPulse 2.2s ease-out infinite;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .tg-float:hover { transform: scale(1.08); filter: brightness(1.1); }
+    .tg-float svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes tgPulse {
+      0%   { box-shadow: 0 12px 30px rgba(41, 169, 235, 0.55), 0 0 0 0 rgba(41, 169, 235, 0.55); }
+      70%  { box-shadow: 0 12px 30px rgba(41, 169, 235, 0.55), 0 0 0 20px rgba(41, 169, 235, 0); }
+      100% { box-shadow: 0 12px 30px rgba(41, 169, 235, 0.55), 0 0 0 0 rgba(41, 169, 235, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .hero h1, .hero p, .hero .btn { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">WebMaster</div>
+    <a class="btn" href="#form">Оставить заявку</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Создам сайт, который приводит клиентов</h1>
+    <p>
+      Лендинги, сайты-визитки и интернет-магазины. Оставьте заявку — свяжусь,
+      задам вопросы и назову точную стоимость.
+    </p>
+    <a class="btn" href="#form">Получить консультацию</a>
+  </section>
+
+  <section class="reveal">
+    <h2>Что можно заказать</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Лендинг</h3>
+        <p>Одностраничный сайт под услугу или товар.</p>
+        <p class="price">от 5 000 ₽</p>
+      </div>
+      <div class="card">
+        <h3>Сайт-визитка</h3>
+        <p>Несколько страниц: услуги, цены, контакты.</p>
+        <p class="price">от 10 000 ₽</p>
+      </div>
+      <div class="card">
+        <h3>Интернет-магазин</h3>
+        <p>Каталог, корзина, оформление заказа.</p>
+        <p class="price">от 20 000 ₽</p>
+      </div>
+    </div>
+    <p class="note">Цены примерные — для пробного сайта. Замени на свои.</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Почему именно мы?</h2>
+    <div class="cards">
+      <div class="card why-card">
+        <div class="why-icon">🔍</div>
+        <h3>SEO-оптимизация</h3>
+        <p>Настраиваю сайт так, чтобы вас находили в поиске и приходили клиенты.</p>
+      </div>
+      <div class="card why-card">
+        <div class="why-icon">⚡</div>
+        <h3>Быстрая загрузка</h3>
+        <p>Сайт открывается за секунды — посетители не уходят к конкурентам.</p>
+      </div>
+      <div class="card why-card">
+        <div class="why-icon">📱</div>
+        <h3>Адаптивный дизайн</h3>
+        <p>Идеально выглядит на телефоне, планшете и компьютере.</p>
+      </div>
+      <div class="card why-card">
+        <div class="why-icon">💰</div>
+        <h3>Фиксированная цена</h3>
+        <p>Называю стоимость заранее — без скрытых доплат в процессе.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="review-cta">
+      <h2>Отзывы</h2>
+      <p>
+        Уже работали со мной? Буду рад вашему отзыву — он поможет другим клиентам
+        решиться на заказ.
+      </p>
+      <button type="button" class="btn" id="openReviewBtn">Оставить отзыв</button>
+    </div>
+  </section>
+
+  <section id="form" class="reveal">
+    <h2>Оставить заявку</h2>
+    <p class="note">Заполни форму. После отправки заявка придёт на почту.</p>
+
+    <!-- ВАЖНО: замени ВАШ_ID на endpoint Formspree -->
+    <form action="https://formspree.io/f/ВАШ_ID" method="POST">
+      <input type="hidden" name="_subject" value="Новая заявка с сайта">
+
+      <label for="name">Имя *</label>
+      <input id="name" name="name" type="text" required placeholder="Как к вам обращаться">
+
+      <label for="contact">Телефон или Telegram *</label>
+      <input id="contact" name="contact" type="text" required placeholder="+7... или @username">
+
+      <label>Что нужно сделать?</label>
+      <div class="custom-select" id="customSelect">
+        <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="selected-text">Лендинг</span>
+          <span class="arrow"></span>
+        </button>
+        <div class="custom-options" role="listbox">
+          <div class="custom-option selected" data-value="Лендинг" role="option">Лендинг</div>
+          <div class="custom-option" data-value="Сайт-визитка" role="option">Сайт-визитка</div>
+          <div class="custom-option" data-value="Интернет-магазин" role="option">Интернет-магазин</div>
+          <div class="custom-option" data-value="Пока не знаю" role="option">Пока не знаю</div>
+        </div>
+        <input type="hidden" name="type" id="typeInput" value="Лендинг">
+      </div>
+
+      <label for="budget">Бюджет</label>
+      <input id="budget" name="budget" type="text" placeholder="Например: 5 000–10 000 ₽">
+
+      <label for="message">Комментарий</label>
+      <textarea id="message" name="message" placeholder="Коротко о задаче"></textarea>
+
+      <label class="check">
+        <input type="checkbox" required>
+        <span>Согласен на обработку персональных данных</span>
+      </label>
+
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="note">
+        После отправки я свяжусь с вами. Если форма не работает — напишите в
+        <a href="https://t.me/durovcot" target="_blank" rel="noopener">Telegram (@durovcot)</a>.
+      </p>
+    </form>
+  </section>
+
+  <section class="contacts reveal">
+    <h2>Контакты</h2>
+    <p>
+      Telegram: <a href="https://t.me/durovcot" target="_blank" rel="noopener">@durovcot</a><br>
+      Почта: <a href="mailto:webmastersaitluchshie@gmail.com">webmastersaitluchshie@gmail.com</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 WebMaster. Пробный сайт.</p>
+</footer>
+
+<div class="modal-overlay" id="reviewModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-head">
+      <h3 id="reviewTitle">Оставить отзыв</h3>
+      <button type="button" class="modal-close" id="closeReviewBtn" aria-label="Закрыть">×</button>
+    </div>
+
+    <form id="reviewForm" action="https://formspree.io/f/ВАШ_ID" method="POST">
+      <input type="hidden" name="_subject" value="Новый отзыв с сайта">
+      <input type="hidden" name="rating" id="ratingInput" value="5">
+
+      <label for="reviewName">Ваше имя *</label>
+      <input id="reviewName" name="name" type="text" required placeholder="Как вас подписать">
+
+      <label>Оценка</label>
+      <div class="stars-picker" id="starsPicker" aria-label="Выберите оценку">
+        <span class="star active" data-value="1">★</span>
+        <span class="star active" data-value="2">★</span>
+        <span class="star active" data-value="3">★</span>
+        <span class="star active" data-value="4">★</span>
+        <span class="star active" data-value="5">★</span>
+      </div>
+
+      <label for="reviewText">Текст отзыва *</label>
+      <textarea id="reviewText" name="review" required placeholder="Расскажите, как всё прошло"></textarea>
+
+      <div class="modal-actions">
+        <button class="btn" type="submit">Отправить отзыв</button>
+        <a class="btn btn-outline" href="https://t.me/durovcot" target="_blank" rel="noopener">В Telegram</a>
+      </div>
+
+      <div class="form-status" id="reviewStatus" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<a class="tg-float" href="https://t.me/durovcot" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M21.94 4.6l-3.18 15.02c-.24 1.06-.87 1.32-1.76.82l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.98.48l.35-4.96 9.02-8.15c.39-.35-.09-.55-.61-.2L6.42 13.3l-4.8-1.5c-1.04-.33-1.06-1.04.22-1.54L20.54 3.1c.87-.32 1.63.2 1.4 1.5z"/>
+  </svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  const customSelect = document.getElementById('customSelect');
+  const trigger = customSelect.querySelector('.custom-select-trigger');
+  const selectedText = customSelect.querySelector('.selected-text');
+  const options = customSelect.querySelectorAll('.custom-option');
+  const hiddenInput = document.getElementById('typeInput');
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = customSelect.classList.toggle('open');
+    trigger.setAttribute('aria-expanded', isOpen);
+  });
+
+  options.forEach(option => {
+    option.addEventListener('click', (e) => {
+      e.stopPropagation();
+      options.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+
+      const value = option.dataset.value;
+      selectedText.textContent = value;
+      hiddenInput.value = value;
+
+      customSelect.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', () => {
+    customSelect.classList.remove('open');
+    trigger.setAttribute('aria-expanded', 'false');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      customSelect.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  const reviewModal = document.getElementById('reviewModal');
+  const openReviewBtn = document.getElementById('openReviewBtn');
+  const closeReviewBtn = document.getElementById('closeReviewBtn');
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewStatus = document.getElementById('reviewStatus');
+  const starsPicker = document.getElementById('starsPicker');
+  const stars = starsPicker.querySelectorAll('.star');
+  const ratingInput = document.getElementById('ratingInput');
+
+  function openModal() {
+    reviewModal.classList.add('open');
+    reviewModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    reviewModal.classList.remove('open');
+    reviewModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  openReviewBtn.addEventListener('click', openModal);
+  closeReviewBtn.addEventListener('click', closeModal);
+
+  reviewModal.addEventListener('click', (e) => {
+    if (e.target === reviewModal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && reviewModal.classList.contains('open')) closeModal();
+  });
+
+  let currentRating = 5;
+
+  function setRating(value) {
+    currentRating = value;
+    ratingInput.value = value;
+    stars.forEach(star => {
+      const v = Number(star.dataset.value);
+      star.classList.toggle('active', v <= value);
+    });
+  }
+
+  stars.forEach(star => {
+    star.addEventListener('click', () => setRating(Number(star.dataset.value)));
+  });
+
+  setRating(5);
+
+  reviewForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    reviewStatus.textContent = 'Отправляю...';
+    reviewStatus.className = 'form-status';
+
+    const formData = new FormData(reviewForm);
+
+    try {
+      const res = await fetch(reviewForm.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        reviewStatus.textContent = 'Спасибо! Отзыв отправлен.';
+        reviewStatus.className = 'form-status ok';
+        reviewForm.reset();
+        setRating(5);
+        setTimeout(closeModal, 1500);
+      } else {
+        throw new Error('Ошибка отправки');
+      }
+    } catch (err) {
+      reviewStatus.textContent = 'Не удалось отправить. Напишите отзыв в Telegram @durovcot.';
+      reviewStatus.className = 'form-status err';
+    }
+  });
+</script>
+
+</body>
+</html>
